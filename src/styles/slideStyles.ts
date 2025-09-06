@@ -28,7 +28,7 @@ export const fullBleedContainer = {
 // Typography styles
 export const titleStyle = {
   fontSize: '4.5rem',
-  color: '#000000', // black
+  color: '#4E83C3', // black
   margin: '0 0 20px 0',
   fontWeight: 700,
   lineHeight: 1.2,
