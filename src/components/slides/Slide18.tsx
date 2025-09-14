@@ -48,7 +48,7 @@ const IndianGenAISlide = () => {
       name: "Sarvam AI",
       description: "Open-source Hindi AI models",
       logo:
-        "https://pbs.twimg.com/profile_images/1733035250408935424/-FNrHc2E_400x400.jpg",
+        "https://akm-img-a-in.tosshub.com/businesstoday/images/story/202503/67d9219443c9e-sarvam-ai-183230392-16x9.jpg",
       delay: 0.2,
     },
     {

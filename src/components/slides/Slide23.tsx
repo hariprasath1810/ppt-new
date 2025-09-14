@@ -64,7 +64,6 @@ const StepChip = ({
 
 const Slide23: React.FC = () => {
   const [activeIdx, setActiveIdx] = useState(0);
-  const [isPaused, setPaused] = useState(false);
   const [typedText, setTypedText] = useState<string>("");
   const [typingDone, setTypingDone] = useState(false);
 
@@ -76,12 +75,8 @@ const Slide23: React.FC = () => {
   const phaseStartRef = useRef<number>(0);
   const remainingRef = useRef<number>(PHASE_DWELL_MS);
   const runningRef = useRef<boolean>(false);
-  const pausedRef = useRef<boolean>(isPaused);
   const inViewRef = useRef<boolean>(inView);
 
-  useEffect(() => {
-    pausedRef.current = isPaused;
-  }, [isPaused]);
   useEffect(() => {
     inViewRef.current = inView;
   }, [inView]);
@@ -99,7 +94,7 @@ const Slide23: React.FC = () => {
     phaseStartRef.current = Date.now();
     remainingRef.current = PHASE_DWELL_MS;
 
-    if (inViewRef.current && !pausedRef.current) {
+    if (inViewRef.current) {
       clearTimer();
       timerRef.current = window.setTimeout(
         () => tickRef.current && tickRef.current(),
@@ -113,13 +108,16 @@ const Slide23: React.FC = () => {
   };
 
   useEffect(() => {
-    if (!inView || isPaused) {
+    if (!inView) {
       if (runningRef.current) {
         const elapsed = Date.now() - phaseStartRef.current;
         remainingRef.current = Math.max(0, remainingRef.current - elapsed);
       }
       clearTimer();
       runningRef.current = false;
+      // FIX: Reset state when out of view
+      setActiveIdx(0);
+      remainingRef.current = PHASE_DWELL_MS;
       return;
     }
 
@@ -133,8 +131,7 @@ const Slide23: React.FC = () => {
       );
       runningRef.current = true;
     }
-    // cleanup handled elsewhere
-  }, [inView, isPaused]);
+  }, [inView]);
 
   useEffect(() => () => clearTimer(), []);
 
@@ -159,11 +156,7 @@ const Slide23: React.FC = () => {
   const activeStep = STEPS[activeIdx];
 
   return (
-    <div
-      style={{ ...slideContainer, ...pageStyle }}
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-    >
+    <div style={{ ...slideContainer, ...pageStyle }}>
       {/* Title */}
       <motion.h2
         style={h2Style}
@@ -221,7 +214,9 @@ const Slide23: React.FC = () => {
                   boxShadow: active
                     ? "0 32px 80px rgba(255,46,99,0.35), 0 10px 24px rgba(0,0,0,0.12)"
                     : "0 8px 18px rgba(0,0,0,0.08)",
-                  borderColor: active ? "rgba(255,46,99,0.5)" : "rgba(0,0,0,0.06)",
+                  borderColor: active
+                    ? "rgba(255,46,99,0.5)"
+                    : "rgba(0,0,0,0.06)",
                 }}
                 transition={{ duration: TRANS.card, ease: EASE }}
                 style={cardBase}

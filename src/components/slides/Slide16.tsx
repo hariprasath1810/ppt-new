@@ -149,11 +149,10 @@ const Slide16: React.FC = () => {
   const inView = useInView(rootRef, { amount: 0.6, margin: "0px", once: false });
   const pageVisible = useDocumentVisible();
 
-  const [hoverPaused, setHoverPaused] = React.useState(false);
   const [promptLocked, setPromptLocked] = React.useState(false);
   const [startCycle, setStartCycle] = React.useState(0);
 
-  const autoplayEnabled = inView && pageVisible && !hoverPaused && promptLocked;
+  const autoplayEnabled = inView && pageVisible && promptLocked;
   const { idx, setIdx } = useAutoplay(STAGES.length, autoplayEnabled, 3400);
   const stage: StageKey = STAGES[idx];
 
@@ -174,13 +173,13 @@ const Slide16: React.FC = () => {
   }, [inView, pageVisible, setIdx]);
 
   React.useEffect(() => {
-    if (promptLocked && STAGES[idx] === "prompt" && inView && pageVisible && !hoverPaused) {
+    if (promptLocked && STAGES[idx] === "prompt" && inView && pageVisible) {
       const t = setTimeout(() => setIdx(1), 800);
       return () => clearTimeout(t);
     }
-  }, [promptLocked, idx, inView, pageVisible, hoverPaused, setIdx]);
+  }, [promptLocked, idx, inView, pageVisible, setIdx]);
 
-  const progressActive = inView && pageVisible && !hoverPaused;
+  const progressActive = inView && pageVisible;
 
   return (
     <motion.div
@@ -190,8 +189,6 @@ const Slide16: React.FC = () => {
       exit={{ opacity: 0 }}
       transition={{ duration: 0.6, ease: EASE_OUT }}
       style={{ ...slideContainer, ...S16.container }}
-      onMouseEnter={() => setHoverPaused(true)}
-      onMouseLeave={() => setHoverPaused(false)}
     >
       {/* Title */}
       <motion.h2
@@ -255,9 +252,7 @@ const Slide16: React.FC = () => {
 
         <div style={S16.narrRightStatus}>
           {inView && pageVisible
-            ? hoverPaused
-              ? "Paused (hover)"
-              : promptLocked
+            ? promptLocked
               ? "Auto-plays"
               : "Typing prompt…"
             : "Paused (off-screen)"}
@@ -306,14 +301,14 @@ const Slide16: React.FC = () => {
             initial={false}
             animate={{
               x:
-                isDraft && inView && pageVisible && !hoverPaused
+                isDraft && inView && pageVisible
                   ? ["-120%", "120%"]
                   : "-120%",
             }}
             transition={{
               duration: 2.1,
               repeat:
-                isDraft && inView && pageVisible && !hoverPaused ? Infinity : 0,
+                isDraft && inView && pageVisible ? Infinity : 0,
               ease: LINEAR,
             }}
             style={S16.scanBar}
@@ -322,7 +317,7 @@ const Slide16: React.FC = () => {
             aria-hidden
             animate={{
               boxShadow:
-                isDraft && inView && pageVisible && !hoverPaused
+                isDraft && inView && pageVisible
                   ? "0 0 0 0 rgba(99,102,241,0.0), 0 0 36px 2px rgba(99,102,241,0.25)"
                   : "0 0 0 0 rgba(0,0,0,0)",
             }}
@@ -453,9 +448,7 @@ const Slide16: React.FC = () => {
         </button>
         <div style={S16.controlsHint}>
           {inView && pageVisible
-            ? hoverPaused
-              ? "(Paused · Hover)"
-              : promptLocked
+            ? promptLocked
               ? "(Auto-plays)"
               : "(Typing prompt…)"
             : "(Paused · Off-screen)"}

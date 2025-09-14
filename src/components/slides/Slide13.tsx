@@ -127,8 +127,6 @@ const Slide13: React.FC = () => {
       exit={{ opacity: 0 }}
       transition={containerTransition}
       style={styles.root}
-      onMouseEnter={() => setPlaying(false)}
-      onMouseLeave={() => inView && setPlaying(true)}
     >
       {/* Title */}
       <motion.h2
@@ -273,7 +271,7 @@ const Slide13: React.FC = () => {
       </AnimatePresence>
 
       {/* Footer hint */}
-      <div style={styles.footerHint}>Auto-plays when visible • Hover to pause</div>
+      <div style={styles.footerHint}>Auto-plays when visible</div>
     </motion.div>
   );
 };

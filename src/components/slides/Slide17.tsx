@@ -134,6 +134,8 @@ const Slide17: React.FC = () => {
                 transition={{ duration: 0.6 }}
                 src={mistyVideo}
                 controls
+                autoPlay
+                muted
                 style={S17.videoEl}
               />
             ) : (

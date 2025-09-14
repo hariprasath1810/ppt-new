@@ -63,7 +63,6 @@ const Slide24: React.FC = () => {
   const [activeStepIdx, setActiveStepIdx] = useState(0);
   const [typedText, setTypedText] = useState("");
   const [typingDone, setTypingDone] = useState(false);
-  const [isPaused, setPaused] = useState(false);
 
   const containerRef = useRef<HTMLDivElement | null>(null);
   const inView = useInView(containerRef, { amount: 0.5 });
@@ -91,22 +90,23 @@ const Slide24: React.FC = () => {
 
   /* Main loop: cycle steps */
   useEffect(() => {
-    if (!inView) return;
-    let step = activeStepIdx;
+    // If the component is not in view, reset to the first step and do nothing.
+    if (!inView) {
+      setActiveStepIdx(0);
+      return;
+    }
+
+    // When in view, set up the interval to advance the steps.
     const id = window.setInterval(() => {
-      if (isPaused) return;
-      step = nextIndex(step, STEPS.length);
-      setActiveStepIdx(step);
+      setActiveStepIdx((prev) => nextIndex(prev, STEPS.length));
     }, DWELL_MS);
+
+    // The cleanup function clears the interval when `inView` becomes false.
     return () => window.clearInterval(id);
-  }, [inView, isPaused, activeStepIdx]);
+  }, [inView]); // Only re-run this effect when visibility changes.
 
   return (
-    <div
-      style={pageStyle}
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-    >
+    <div style={pageStyle}>
       <motion.h2
         style={titleStyle}
         initial={{ opacity: 0, y: -18 }}

@@ -58,7 +58,7 @@ function BlinkingCaret({ color = '#92400e' }: { color?: string }) {
   );
 }
 
-/* ========== autoplay helper (hover to pause) ========== */
+/* ========== autoplay helper ========== */
 function useAutoplay(length: number, delayMs = 2500) {
   const [index, setIndex] = React.useState(0);
   const [paused, setPaused] = React.useState(true);
@@ -84,7 +84,6 @@ const Slide14: React.FC = () => {
 
   const { index, setIndex, setPaused, restart, reset } = useAutoplay(BEATS.length, 2500);
   const active = BEATS[index];
-  const poem = '“The ocean whispers in gentle waves…”';
 
   React.useEffect(() => {
     if (inView) {
@@ -104,8 +103,6 @@ const Slide14: React.FC = () => {
       exit={{ opacity: 0 }}
       transition={containerTransition}
       style={styles.root}
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => inView && setPaused(false)}
     >
       {/* Title */}
       <motion.h2
@@ -266,7 +263,7 @@ const Slide14: React.FC = () => {
         )}
       </AnimatePresence>
 
-      <div style={styles.footerHint}>Auto-plays when visible · Hover to pause</div>
+      <div style={styles.footerHint}>Auto-plays when visible</div>
     </motion.div>
   );
 };
