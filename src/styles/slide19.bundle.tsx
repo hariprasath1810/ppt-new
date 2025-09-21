@@ -58,7 +58,7 @@ export const sectionStyle: React.CSSProperties = {
 };
 
 export const sectionHeadingStyle: React.CSSProperties = {
-  fontSize: 'clamp(1.1rem, 2.5vw, 1.2rem)',
+  fontSize: 'clamp(1.8rem, 2.5vw, 1.2rem)',
   fontWeight: 700,
   color: '#111827',
   marginBottom: '16px',
@@ -99,16 +99,17 @@ export const cardContentStyle: React.CSSProperties = {
 
 export const cardHeadingStyle: React.CSSProperties = {
   fontWeight: 700,
-  fontSize: '0.9rem',
+  fontSize: '1.3rem',
   color: '#1F2937',
   textAlign: 'left',
 };
 
 export const cardBlurbStyle: React.CSSProperties = {
   color: '#4B5563',
-  fontSize: '0.8rem',
+  fontSize: '1.1rem',
   lineHeight: 1.4,
   textAlign: 'left',
+  fontWeight: 400,
 };
 
 export const bottomHintStyle: React.CSSProperties = {

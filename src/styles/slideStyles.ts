@@ -129,7 +129,7 @@ export const cardStyle = {
   background: 'white',
   borderRadius: '12px',
   padding: '30px',
-  boxShadow: '0 4px 20px rgba(0,0,0,0.08)',
+  // boxShadow: '0 4px 20px rgba(0,0,0,0.08)',
   transition: 'all 0.3s ease',
   height: '100%',
   display: 'flex',
@@ -137,7 +137,7 @@ export const cardStyle = {
   border: '2px solid #4E83C3',
   '&:hover': {
     transform: 'translateY(-5px)',
-    boxShadow: '0 8px 25px rgba(0,0,0,0.15)',
+    // boxShadow: '0 8px 25px rgba(0,0,0,0.15)',
   },
 };
 
@@ -147,7 +147,7 @@ export const featureCardStyle = {
   padding: '25px',
   '&:hover': {
     transform: 'translateY(-3px)',
-    boxShadow: '0 6px 20px rgba(0,0,0,0.1)',
+    // boxShadow: '0 6px 20px rgba(0,0,0,0.1)',
   },
 };
 

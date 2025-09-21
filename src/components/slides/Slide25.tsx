@@ -8,7 +8,7 @@ import {
   featureCardStyle,
   cardTitleStyle,
   cardTextStyle,
-} from "../../styles/slidestyles";
+} from "../../styles/slideStyles";
 
 import {
   containerVariants,
@@ -57,8 +57,8 @@ const AgenticPatternsSlide: React.FC = () => {
                }} 
              />
              <div>
-               <div style={{...cardTitleStyle, fontSize: '1.3rem', marginBottom: '8px'}}>{name}</div>
-               <p style={{...cardTextStyle, fontSize: '0.95rem', lineHeight: 1.4}}>{blurb}</p>
+               <div style={{...cardTitleStyle, fontSize: '1.3rem', marginBottom: '8px',fontWeight:700}}>{name}</div>
+               <p style={{...cardTextStyle, fontSize: '1.2rem', lineHeight: 1.4}}>{blurb}</p>
              </div>
           </motion.div>
         ))}
